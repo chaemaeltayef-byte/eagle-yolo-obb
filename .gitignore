@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Heavy data / training outputs (not versioned)
+data/
+runs/
+logs/
+
+# Model weights and archives
+*.pt
+*.pth
+*.onnx
+*.engine
+*.zip
+*.whl
+
+# Logs and caches
+*.log
+.cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Kept on purpose:
+#   results/  (metrics.json, summary.md, figures/, predictions/)
+#   scripts/  notebooks/  presentation/  requirements.txt

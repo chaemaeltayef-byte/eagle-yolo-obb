@@ -1,0 +1,50 @@
+{
+  "dataset": {
+    "source_images": {
+      "train": 48,
+      "val": 16,
+      "test": 24,
+      "total": 88
+    },
+    "vehicle_objects": 56862,
+    "tiles": {
+      "train": 1126,
+      "val": 386,
+      "test": 503,
+      "total": 2015
+    },
+    "tile_objects": {
+      "train": 47241,
+      "val": 17889,
+      "test": 21566
+    },
+    "tile_size": 1024,
+    "tile_overlap": 128,
+    "classes": [
+      "vehicle"
+    ]
+  },
+  "training": {
+    "train": 1126,
+    "val": 386,
+    "imgsz": 640,
+    "epochs_planned": 100,
+    "epochs_done": 67,
+    "best_epoch": 47,
+    "device": "NVIDIA RTX 4050 Laptop GPU"
+  },
+  "val_best": {
+    "precision": 0.27893,
+    "recall": 0.29633,
+    "mAP50": 0.19854,
+    "mAP50_95": 0.07376
+  },
+  "test": {
+    "images": 503,
+    "instances": 21405,
+    "precision": 0.35558,
+    "recall": 0.31063,
+    "mAP50": 0.2632,
+    "mAP50_95": 0.13025
+  }
+}
