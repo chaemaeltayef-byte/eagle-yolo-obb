@@ -29,22 +29,38 @@
     "val": 386,
     "imgsz": 640,
     "epochs_planned": 100,
-    "epochs_done": 67,
-    "best_epoch": 47,
-    "device": "NVIDIA RTX 4050 Laptop GPU"
+    "epochs_done": 100,
+    "best_epoch": 90,
+    "device": "NVIDIA RTX 4050 Laptop GPU",
+    "model": "YOLO11n-OBB"
   },
   "val_best": {
-    "precision": 0.27893,
-    "recall": 0.29633,
-    "mAP50": 0.19854,
-    "mAP50_95": 0.07376
+    "precision": 0.36756,
+    "recall": 0.31414,
+    "mAP50": 0.24563,
+    "mAP50_95": 0.09346
   },
   "test": {
     "images": 503,
     "instances": 21405,
-    "precision": 0.35558,
-    "recall": 0.31063,
-    "mAP50": 0.2632,
-    "mAP50_95": 0.13025
+    "precision": 0.40865,
+    "recall": 0.36572,
+    "mAP50": 0.31607,
+    "mAP50_95": 0.16263
+  },
+  "baseline_yolov8n": {
+    "best_epoch": 47,
+    "val_best": {
+      "precision": 0.27893,
+      "recall": 0.29633,
+      "mAP50": 0.19854,
+      "mAP50_95": 0.07376
+    },
+    "test": {
+      "precision": 0.35558,
+      "recall": 0.31063,
+      "mAP50": 0.2632,
+      "mAP50_95": 0.13025
+    }
   }
 }

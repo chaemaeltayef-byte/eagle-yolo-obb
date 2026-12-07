@@ -71,7 +71,7 @@ def draw(ax, img, boxes, color, title, conf=None):
 
 
 def main() -> None:
-    model = YOLO(str(ROOT / "runs" / "obb" / "eagle_gpu" / "weights" / "best.pt"))
+    model = YOLO(str(ROOT / "runs" / "obb" / "eagle11_gpu" / "weights" / "best.pt"))
     test_dir = TILES / "images" / "test"
     cands = []
     for p in test_dir.glob("*.jpg"):

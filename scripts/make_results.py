@@ -24,8 +24,8 @@ PRED = ROOT / "results" / "predictions"
 FIG.mkdir(parents=True, exist_ok=True)
 PRED.mkdir(parents=True, exist_ok=True)
 
-RUN = ROOT / "runs" / "obb" / "eagle_gpu"
-TEST = ROOT / "runs" / "obb" / "test_eval_gpu"
+RUN = ROOT / "runs" / "obb" / "eagle11_gpu"
+TEST = ROOT / "runs" / "obb" / "test_eval11_gpu"
 
 METRICS = {
     "dataset": {
@@ -38,10 +38,16 @@ METRICS = {
         "classes": ["vehicle"],
     },
     "training": {"train": 1126, "val": 386, "imgsz": 640, "epochs_planned": 100,
-                 "epochs_done": 67, "best_epoch": 47, "device": "NVIDIA RTX 4050 Laptop GPU"},
-    "val_best": {"precision": 0.27893, "recall": 0.29633, "mAP50": 0.19854, "mAP50_95": 0.07376},
-    "test": {"images": 503, "instances": 21405, "precision": 0.35558, "recall": 0.31063,
-             "mAP50": 0.26320, "mAP50_95": 0.13025},
+                 "epochs_done": 100, "best_epoch": 90, "device": "NVIDIA RTX 4050 Laptop GPU",
+                 "model": "YOLO11n-OBB"},
+    "val_best": {"precision": 0.36756, "recall": 0.31414, "mAP50": 0.24563, "mAP50_95": 0.09346},
+    "test": {"images": 503, "instances": 21405, "precision": 0.40865, "recall": 0.36572,
+             "mAP50": 0.31607, "mAP50_95": 0.16263},
+    "baseline_yolov8n": {
+        "best_epoch": 47,
+        "val_best": {"precision": 0.27893, "recall": 0.29633, "mAP50": 0.19854, "mAP50_95": 0.07376},
+        "test": {"precision": 0.35558, "recall": 0.31063, "mAP50": 0.26320, "mAP50_95": 0.13025},
+    },
 }
 
 
@@ -132,7 +138,10 @@ def main() -> None:
     d = METRICS["dataset"]
     t = METRICS["test"]
     v = METRICS["val_best"]
-    summary = f"""# EAGLE Vehicle Detection with YOLOv8-OBB
+    b = METRICS["baseline_yolov8n"]
+    bv, bt = b["val_best"], b["test"]
+    tr = METRICS["training"]
+    summary = f"""# EAGLE Vehicle Detection with YOLO11-OBB
 
 ## Dataset
 - {d['source_images']['total']} source images ({d['source_images']['train']} train / {d['source_images']['val']} val / {d['source_images']['test']} test) from the DLR EAGLE public dataset.
@@ -141,26 +150,28 @@ def main() -> None:
   ({d['tiles']['train']} / {d['tiles']['val']} / {d['tiles']['test']}).
 
 ## Model & training
-- YOLOv8n-OBB, imgsz {METRICS['training']['imgsz']}, batch 16, AdamW (auto LR).
-- Device: {METRICS['training']['device']} (CUDA build of PyTorch).
-- Trained on the full tiled set ({METRICS['training']['train']} train / {METRICS['training']['val']} val tiles);
-  {METRICS['training']['epochs_done']} of {METRICS['training']['epochs_planned']} epochs run
-  (early stopping; best epoch {METRICS['training']['best_epoch']}).
+- {tr['model']}, imgsz {tr['imgsz']}, batch 16, AdamW (auto LR).
+- Device: {tr['device']} (CUDA build of PyTorch).
+- Trained on the full tiled set ({tr['train']} train / {tr['val']} val tiles);
+  {tr['epochs_done']} of {tr['epochs_planned']} epochs run (best epoch {tr['best_epoch']}).
 
 ## Metrics (single class)
-| Split | P | R | mAP50 | mAP50-95 |
-|---|---|---|---|---|
-| val (best epoch) | {v['precision']:.3f} | {v['recall']:.3f} | {v['mAP50']:.3f} | {v['mAP50_95']:.3f} |
-| test | {t['precision']:.3f} | {t['recall']:.3f} | {t['mAP50']:.3f} | {t['mAP50_95']:.3f} |
+| Model | Split | P | R | mAP50 | mAP50-95 |
+|---|---|---|---|---|---|
+| YOLOv8n-OBB (baseline) | val (best epoch {b['best_epoch']}) | {bv['precision']:.3f} | {bv['recall']:.3f} | {bv['mAP50']:.3f} | {bv['mAP50_95']:.3f} |
+| YOLOv8n-OBB (baseline) | test | {bt['precision']:.3f} | {bt['recall']:.3f} | {bt['mAP50']:.3f} | {bt['mAP50_95']:.3f} |
+| **YOLO11n-OBB (final)** | val (best epoch {tr['best_epoch']}) | {v['precision']:.3f} | {v['recall']:.3f} | {v['mAP50']:.3f} | {v['mAP50_95']:.3f} |
+| **YOLO11n-OBB (final)** | test | {t['precision']:.3f} | {t['recall']:.3f} | {t['mAP50']:.3f} | {t['mAP50_95']:.3f} |
 
 ## Artifacts
 - `results/figures/`: training curves, PR/F1 curves, confusion matrices, dataset statistics.
 - `results/predictions/`: predicted OBBs on dense test tiles, GT vs prediction sample.
-- `runs/obb/eagle_gpu/weights/best.pt`: trained weights.
+- `runs/obb/eagle11_gpu/weights/best.pt`: trained weights.
 
 ## Notes
 - Vehicles are tiny (~24x12 px in ~5000 px images), so detection requires native-resolution tiling.
-- Training on the RTX 4050 (CUDA) is ~10x faster than CPU and raises mAP50 from 0.161 to 0.263.
+- YOLO11n-OBB uses fewer parameters than YOLOv8n-OBB (2.7M vs 3.1M) and improves test mAP50 from {bt['mAP50']:.3f} to {t['mAP50']:.3f}.
+- Training on the RTX 4050 (CUDA) is ~10x faster than CPU and raises mAP50 from 0.161 to {t['mAP50']:.3f}.
 """
     (ROOT / "results" / "summary.md").write_text(summary, encoding="utf-8")
     print("wrote results/summary.md and artifacts")

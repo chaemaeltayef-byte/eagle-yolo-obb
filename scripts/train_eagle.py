@@ -1,4 +1,4 @@
-"""Train YOLOv8-OBB on the EAGLE tiled dataset.
+"""Train YOLO11-OBB on the EAGLE tiled dataset.
 
 Usage:
     python scripts/train_eagle.py --epochs 25 --imgsz 640 --batch 16 --workers 4
@@ -19,14 +19,14 @@ ROOT = Path(__file__).resolve().parent.parent
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(ROOT / "data" / "yolo_tiles_sub" / "eagle_obb_tiles_sub.yaml"))
-    ap.add_argument("--model", default="yolov8n-obb.pt")
+    ap.add_argument("--model", default="yolo11n-obb.pt")
     ap.add_argument("--epochs", type=int, default=25)
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--patience", type=int, default=10)
-    ap.add_argument("--name", default="eagle_sub")
+    ap.add_argument("--name", default="eagle11_sub")
     ap.add_argument("--cache", default="ram")
     ap.add_argument("--fraction", type=float, default=1.0)
     args = ap.parse_args()
